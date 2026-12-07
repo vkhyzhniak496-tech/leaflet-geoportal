@@ -12,8 +12,8 @@
 <body>
 
 <div class="map-header">
-    <h1>Luki w kartowaniu drzew (natural=tree) w dzielnicach Warszawy względem ortofotomapy GUGiK</h1>
-    <p id="header-meta">Analiza błędów omisji i nierównomierności kartowania VGI w przestrzeni Warszawy</p>
+    <h1>Drzewa OSM (<code>natural=tree</code>) vs Ortofotomapa GUGiK</h1>
+    <p id="header-meta">Luki w kartowaniu drzew w dzielnicach Warszawy względem ortofotomapy GUGiK</p>
 </div>
 
 <div id="map"></div>
@@ -114,8 +114,7 @@
             }
         }).addTo(map);
 
-        layerControl.addOverlay(heatTreesLayer, "Zasięg kartowania drzew OSM (Leaflet.heat)");
-
+        layerControl.addOverlay(heatTreesLayer, "Zagęszczenie skartowanych drzew OSM (Leaflet.heat)");
         const districtStyle = {
             color: '#0f172a',
             weight: 2,
@@ -151,7 +150,6 @@
                         if (pointInGeoJsonFeature(lon, lat, feature.geometry)) count++;
                     }
                 }
-
                 const per1000 = (ludnoscNum && count > 0)
                     ? ((count / ludnoscNum) * 1000).toFixed(1)
                     : '-';
@@ -160,8 +158,8 @@
                     <div style="min-width:230px;">
                         <h3 style="margin:0 0 6px 0; font-size:14px; border-bottom:1px solid #e2e8f0; padding-bottom:4px;">${nazwa}</h3>
                         <table style="font-size:12px; border-collapse:collapse; width:100%;">
-                            <tr><td style="padding:2px 6px 2px 0; color:#64748b;"><b>Skartowane w OSM:</b></td><td><b>${count.toLocaleString('pl-PL')} szt.</b></td></tr>
-                            <tr><td style="padding:2px 6px 2px 0; color:#64748b;"><b>Gęstość kartowania drzew (na 1000 mieszk.):</b></td><td><b>${per1000} obiektów / 1000 mieszk.</b></td></tr>
+                            <tr><td style="padding:2px 6px 2px 0; color:#64748b;"><b>Drzewa w OSM:</b></td><td><b>${count.toLocaleString('pl-PL')} szt.</b></td></tr>
+                            <tr><td style="padding:2px 6px 2px 0; color:#64748b;"><b>Gęstość kartowania:</b></td><td><b>${per1000} / 1000 mieszk.</b></td></tr>
                             <tr><td style="padding:2px 6px 2px 0; color:#64748b;"><b>Ludność (GUS):</b></td><td>${ludnoscTxt}</td></tr>
                         </table>
                     </div>
@@ -169,7 +167,6 @@
 
                 layer.bindPopup(popupHtml);
                 layer.bindTooltip(`${nazwa}: ${count.toLocaleString('pl-PL')} drzew w OSM (${per1000} / 1000 mieszk.)`, { sticky: true });
-
                 layer.on({
                     mouseover: (e) => e.target.setStyle(districtHighlight),
                     mouseout: (e) => dzielniceLayer.resetStyle(e.target)
@@ -186,14 +183,14 @@
     legend.onAdd = function () {
         const div = L.DomUtil.create('div', 'legend');
         div.innerHTML = `
-            <h4>Nasycenie skartowanych drzew (<code>natural=tree</code>) w dzielnicach Warszawy</h4>
+            <h4>Kartowanie drzew OSM (<code>natural=tree</code>)</h4>
             <div class="legend-bar"></div>
             <div class="legend-labels">
-                <span><b>Pojedyncze punkty</b><br>(niskie nasycenie)</span>
-                <span style="text-align:right;"><b>Gęste skupiska</b><br>(ciągi uliczne / parki)</span>
+                <span><b>Pojedyncze punkty</b><br>(rzadkie węzły)</span>
+                <span style="text-align:right;"><b>Gęste skupiska</b><br>(ulice / parki)</span>
             </div>
             <div class="legend-meta">
-                <b>Baza OSM dobrze odwzorowuje drzewa przy głównych arteriacjach i nowych inwestycjach, lecz pomija zieleń wewnątrzosiedlową widoczną bezpośrednio na ortofotomapie GUGiK (błąd omisji bez weryfikacji terenowej).</b>
+                <b>W OSM lepiej pokryte są główne ciągi i nowe inwestycje, a w zieleni osiedlowej widać luki względem ortofotomapy GUGiK.</b>
             </div>
         `;
         return div;
