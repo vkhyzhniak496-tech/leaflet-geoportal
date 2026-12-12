@@ -46,6 +46,11 @@ html, body {
     max-width: 265px;
 }
 
+
+.leaflet-tooltip-pane {
+    z-index: 1001;
+}
+
 .legend h4 {
     margin: 0 0 6px 0;
     font-size: 12px;
@@ -58,8 +63,9 @@ html, body {
     height: 11px;
     border-radius: 3px;
     margin: 4px 0 3px 0;
-    background: linear-gradient(to right, #dc2626, #f97316, #facc15, #4ade80, #15803d);
+    background: linear-gradient(to right, #ecc607, #92ce06, #63b506, #157d02, #015120);
 }
+
 
 .legend-labels {
     display: flex;

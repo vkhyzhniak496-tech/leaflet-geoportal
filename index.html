@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Geoportal: OSM vs GUGiK</title>
+    <title>Ewidencja drzew w Warszawie</title>
 
     <!-- Leaflet CSS + style własne -->
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
@@ -12,8 +12,8 @@
 <body>
 
 <div class="map-header">
-    <h1>Drzewa OSM (<code>natural=tree</code>) vs Ortofotomapa GUGiK</h1>
-    <p id="header-meta">Luki w kartowaniu drzew w dzielnicach Warszawy względem ortofotomapy GUGiK</p>
+    <h1>Luki w kartowaniu drzew w dzielnicach Warszawy względem ortofotomapy GUGiK</h1>
+    <p id="header-meta">Widok: osiedla MSM Energetyka</p>
 </div>
 
 <div id="map"></div>
@@ -23,7 +23,7 @@
 <script src="https://cdn.jsdelivr.net/gh/digidem/leaflet-side-by-side@gh-pages/leaflet-side-by-side.js"></script>
 
 <script>
-    const map = L.map('map').setView([52.1865, 21.0450], 14);
+    const map = L.map('map').setView([52.1861, 21.060], 15);
 
     const ortoWmts = L.tileLayer(
         'https://mapy.geoportal.gov.pl/wss/service/PZGIK/ORTO/WMTS/StandardResolution?' +
@@ -97,7 +97,7 @@
         }
 
         document.getElementById('header-meta').textContent =
-            `Obiekty OSM (natural=tree): ${treeCoords.length.toLocaleString('pl-PL')} | Zestawienie danych OSM z ortofotomapą GUGiK`;
+    `Widok: osiedla MSM Energetyka | Obiekty OSM: ${treeCoords.length.toLocaleString('pl-PL')}`;
 
         // Warstwa Leaflet.heat nakładająca się zarówno na ortofotomapę, jak i podkład wektorowy
         const heatTreesLayer = L.heatLayer(treeCoords, {
@@ -106,15 +106,16 @@
             maxZoom: 15,
             minOpacity: 0.35,
             gradient: {
-                0.15: '#dc2626',
-                0.35: '#f97316',
-                0.55: '#facc15',
-                0.75: '#4ade80',
-                1.0:  '#15803d'
+                0.15: '#ecc607',
+                0.35: '#92ce06',
+                0.55: '#63b506',
+                0.75: '#157d02',
+                1.0:  '#015120'
             }
         }).addTo(map);
 
-        layerControl.addOverlay(heatTreesLayer, "Zagęszczenie skartowanych drzew OSM (Leaflet.heat)");
+
+        layerControl.addOverlay(heatTreesLayer, "Drzewa OSM");
         const districtStyle = {
             color: '#0f172a',
             weight: 2,
@@ -183,11 +184,11 @@
     legend.onAdd = function () {
         const div = L.DomUtil.create('div', 'legend');
         div.innerHTML = `
-            <h4>Kartowanie drzew OSM (<code>natural=tree</code>)</h4>
+            <h4>Drzewa (<code>natural=tree</code>)</h4>
             <div class="legend-bar"></div>
             <div class="legend-labels">
-                <span><b>Pojedyncze punkty</b><br>(rzadkie węzły)</span>
-                <span style="text-align:right;"><b>Gęste skupiska</b><br>(ulice / parki)</span>
+                <span><b>Pojedyncze punkty</b><br>(pomniki przyrody)<br></span>
+                <span style="text-align:right;"><b>Gęste skupiska</b><br>(nowe ulice /parki)</span>
             </div>
             <div class="legend-meta">
                 <b>W OSM lepiej pokryte są główne ciągi i nowe inwestycje, a w zieleni osiedlowej widać luki względem ortofotomapy GUGiK.</b>
