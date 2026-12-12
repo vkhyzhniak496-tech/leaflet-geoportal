@@ -97,7 +97,7 @@
         }
 
         document.getElementById('header-meta').textContent =
-    `W gęstej zabudowie drzewa mocniej wyeksponowane - cenny cień | Obiekty OSM: ${treeCoords.length.toLocaleString('pl-PL')}`;
+    `Przy gęstej zabudowie drzewa mocniej wyeksponowane - cień | Obiekty OSM: ${treeCoords.length.toLocaleString('pl-PL')}`;
 
         // Warstwa Leaflet.heat nakładająca się zarówno na ortofotomapę, jak i podkład wektorowy
         const heatTreesLayer = L.heatLayer(treeCoords, {
@@ -191,7 +191,7 @@
                 <span style="text-align:right;"><b>Gęste skupiska</b><br>(nowe ulice /parki)</span>
             </div>
             <div class="legend-meta">
-                <b>W OSM lepiej pokryte są główne ciągi i nowe inwestycje, a w zieleni osiedlowej widać luki względem ortofotomapy GUGiK.</b>
+                <b>W OSM lepiej pokryte są główne ciągi i nowe inwestycje, a w zieleni starszej osiedlowej widać luki względem ortofotomapy GUGiK.</b>
             </div>
         `;
         return div;
